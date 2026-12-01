@@ -21,6 +21,8 @@
     a.layoutSizingHorizontal = 'FIXED'; a.layoutSizingHorizontal = 'FILL'; }
   ```
   После любой массовой подмены — скриншот каждого затронутого экрана, а не одного.
+  Тот же дефект бывает после вставки, клона и смены ширины ячеек, в том числе когда ширина по
+  данным верная: `plugin-api-traps.md`, «Содержимое слота держит старую ширину».
 - **Кнопки-иконки.** В шапке телефона — `HeaderButton` `State=Rest`. На экране (фильтр рядом с поиском) — `Button` `Size=M, Signal=Info, Weight=Secondary, State=Rest, Only Icon=Yes`. `Button` `Signal=Success, State=Pressed` из старых шапок не копируют (железное правило 13 в `SKILL.md`).
 - **ID локального текстового стиля кончается запятой** (`S:18ec…f0,`). Без запятой
   `getStyleByIdAsync` возвращает `null`.
