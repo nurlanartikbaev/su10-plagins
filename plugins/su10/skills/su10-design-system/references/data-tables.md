@@ -255,6 +255,33 @@ block.clipsContent = true;                      // без этого шапка 
 `clipsContent = true`, без этого шапка и подвал торчат острыми углами. В `Accordion` таблица стоит в
 отступе `content` (раздел ниже), поэтому блок со своим скруглением там остаётся.
 
+**Таблица всегда скруглена** (решение владельца 03.12). Таблицы с прямыми углами и без рамки в макете нет.
+Кто даёт рамку, зависит от места таблицы:
+
+| Где стоит таблица | Кто даёт рамку и скругление |
+|---|---|
+| Одна в `Island`, поля слота 0 | `Island` с `Show Border` и `clipsContent = true` |
+| В `Island` с полями или рядом с другими блоками (фильтры, `Subheading`) | своя обёртка `table` по рецепту выше |
+| Вне `Island`, в `Accordion` | своя обёртка `table` по рецепту выше |
+| Скелетон загрузки таблицы | та же обёртка, что у готовой таблицы |
+
+`TableFooter` стоит внутри обёртки последним ребёнком, а не соседом под ней: иначе нижние углы таблицы прямые,
+а подвал висит отдельным блоком. Случай 03.12: «Д5 · Вуз · Специальности» в `Redesign (Student)`. Таблица стояла
+в `Island` с полями 16 под фильтрами. Рамки не было ни у `Island`, ни у таблицы, подвал был соседом.
+
+```js
+// таблица в Island с полями: рамка на обёртке, подвал внутрь
+table.fills   = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color', surface3)];
+table.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color', borderSecondary)];
+table.strokeWeight = 1; table.strokeAlign = 'INSIDE';
+for (const c of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) table.setBoundVariable(c, radius400);
+table.clipsContent = true;
+table.appendChild(footer); footer.layoutSizingHorizontal = 'FILL';
+```
+
+Проверка перед сдачей: у каждой таблицы скруглены все четыре угла. Обёртка с `cornerRadius = 0` и без `strokes`
+допустима только у таблицы, которая одна в `Island` с нулевыми полями.
+
 ## Таблица на всю высоту экрана: строки прокручиваются внутри
 
 Решение владельца 23.11. Если таблица — главный блок десктопного экрана (каталог, список),
