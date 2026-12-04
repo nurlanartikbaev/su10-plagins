@@ -62,6 +62,8 @@
 | MobileTabbar v2 | `mobile-tabbar.md` |
 | MultiSelect | `select.md` |
 | NavLink | `nav-link.md` |
+| NPSOption | `nps-scale.md` |
+| NPSScale | `nps-scale.md` |
 | NumberInput | `number-input.md` |
 | Overlay | `overlay.md` |
 | PageButton | `pagination.md` |

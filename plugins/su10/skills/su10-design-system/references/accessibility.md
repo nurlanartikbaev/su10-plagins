@@ -12,7 +12,7 @@
 - `Favorite`: имя «Избранное», состояние `aria-pressed`, имя вместе с состоянием не меняют (`components/INDEX.md`).
 - Ряд `ActionCard` работает как вкладки: `role=tablist`, карточка `role=tab` с `aria-selected`. Одиночная карточка `role=button`. Кнопки и ссылки в её слот не кладут: вложенная кнопка ломает доступность (`components/INDEX.md`).
 - Подпись «Показывать по:» в `TableFooter` видимая и связана с селектом через `aria-labelledby` (`components/INDEX.md`).
-- `RatingScale` в коде `radiogroup` (`components/INDEX.md`).
+- `RatingScale` и `NPSScale` в коде `radiogroup` (`components/INDEX.md`).
 - `Tooltip` не заменяет подпись (`components/INDEX.md`).
 
 **Решение владельца 18.11:**
@@ -28,7 +28,7 @@
 - Поля ввода — исключение: фокус показывает обводка `inputs/border-focused`, кольцо появляется только у поля в `Error` (`color.md`, `components/INDEX.md`).
 - `Tooltip` появляется по фокусу с клавиатуры сразу (`color.md`, «Tooltip и Popover — поведение»).
 - Автодополнение в поле: принять — Tab или →, отказаться — Esc (`components/INDEX.md`).
-- `RatingScale`: Tab ставит фокус на шкалу, стрелки двигают выбор (`components/INDEX.md`).
+- `RatingScale` и `NPSScale`: Tab ставит фокус на шкалу, стрелки двигают выбор (`components/INDEX.md`).
 
 **Решение владельца 18.11:**
 - Всё, что нажимают мышью или пальцем, работает с клавиатуры: Tab, Shift+Tab, Enter, пробел.

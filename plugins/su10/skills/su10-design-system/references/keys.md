@@ -165,6 +165,8 @@ Node ID из каталога годятся для ссылок и для чт�
 | MobileBottomSheet | Component | `1885c25530ce41b69839af3cc0ad97d55e51a7bb` |
 | RatingOption | Set | `339fb8865e33cf429090bfd9c82882f2c8d24632` |
 | RatingScale | Set | `0e807903225b4d5f1f618dd2e68979ca962de0be` |
+| NPSOption | Set | `edcabaadbe50cf3d31394ee3c91459b0604bb58d` |
+| NPSScale | Component | `16fc8f470a65e3969b142a84c22707194c886eef` |
 | Suffix (Text field) | Set | `bea93519029e8404f7770f3c0079fa22f04941f8` |
 | Suffix (селекты) | Set | `152124331189e0e6d7e9408ac5beb3518a34fbfb` |
 | Suffix (Tab) | Set | `ddc4b483164c6555cec9641a698fe86066bc79f2` |
@@ -252,6 +254,7 @@ Node ID из каталога годятся для ссылок и для чт�
 | Avatar | `Initials#1224:16`, картинка — в слот `picture` | `Size=S/L/XL`, `Type=Picture` / `Initials` / `Placeholder` |
 | Stories | `Label#1871:0`, `Show Label#1871:3`; аватар внутри — вложенный инстанс, правится своими свойствами | `Size=XL, State=New` (Size XL/L/M/S/XS, State New/Viewed) |
 | Breadcrumbs | уровни — обычные слои, текст правится напрямую | — (одиночный, 4 уровня) |
+| NPSScale | `Min label#4647:4`, `Max label#4647:5`; баллы — вложенные `Option 0`–`Option 10`, выбранному ставят `State=Selected` | — (одиночный). У `NPSOption`: `Label#4647:0`, `State=Rest` (Rest/Hover/Selected) |
 | SegmentedControlRow | подписи — слой `Label` внутри каждого таба | `Size=M` / `Size=S` |
 | Text field | `Show Label#3342:22`, `Show Description#3342:16`, `Show Prefix#3342:17`, `Text Mask#3411:64`; у Prefix — `Icon#3342:1` | `Size=M, State=Rest, Has Value=Off` |
 | SingleSelect | `Text Label#3570:1`, `Show Label#3570:8`, `Show Description#3570:2`, `Text Value#3570:10` | `Size=M, State=Rest, Has Value=On` |
