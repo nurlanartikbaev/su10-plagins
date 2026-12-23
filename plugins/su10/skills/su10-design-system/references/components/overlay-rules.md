@@ -10,14 +10,19 @@
 
 **Кнопки подвала в поп-апе стоят на всю ширину** (решение владельца 10.12). Поп-ап это `Dialog` и `MobileBottomSheet`. Одна кнопка занимает всю ширину подвала, две делят её пополам: вторичная слева, главная справа. Кнопки в контенте страницы и в `Action Panel` не растягивают: там они по содержимому. Кнопки в карточке `Island` на десктопе по содержимому, на телефоне на всю ширину блока (правило ниже). У `MobileBottomSheet` кнопки уже на `Fill`. У `Dialog` в мастере подвал прижат вправо, кнопки по содержимому, свойства нет. Пока мастер не изменён, кнопкам подвала в инстансе ставят `layoutSizingHorizontal = 'FILL'` и подписывают макет «Нужно в SU10: кнопки Dialog на всю ширину». Это единственное разрешённое переопределение внутри `Dialog`, запись есть в `component-proposals.md`. Про `DesktopDrawer` решения нет: его подвал не меняют.
 
+**Кнопки подвала в `Popover` тоже на всю ширину, размер M** (решение владельца 23.12). Вложенным `Secondary` и `Primary` ставят `Size=M` и `layoutSizingHorizontal = 'FILL'`: одна кнопка целиком, две пополам. В мастере кнопки `S` и прижаты вправо, поэтому это разрешённое переопределение внутри `Popover`, запись есть в `component-proposals.md`.
+
 **На телефоне кнопка в карточке `Island` стоит на всю ширину блока** (решение владельца 21.12, дословно: «в мобилке кнопки в карточках мы растягиваем на всю ширину блока»). Кнопке ставят `layoutSizingHorizontal = 'FILL'`, две кнопки в ряд делят ширину пополам. На десктопе кнопка в карточке по содержимому. `Text Button` и кнопки в `Action Panel`, `MobileBottomBar` и шапке правило не трогает.
 
 ```js
-// кнопки подвала всех Dialog на экране: на всю ширину
-for (const d of root.findAll(n => n.type === 'INSTANCE' && n.name === 'Dialog')) {
+// кнопки подвала всех Dialog и Popover на экране: на всю ширину, у Popover ещё и Size=M
+for (const d of root.findAll(n => n.type === 'INSTANCE' && /^(Dialog|Popover)/.test(n.name))) {
   const footer = d.children.find(c => c.name === 'Footer');
   if (!footer || !footer.visible) continue;
-  for (const b of footer.children) if (b.visible && b.type === 'INSTANCE') b.layoutSizingHorizontal = 'FILL';
+  for (const b of footer.children) if (b.visible && b.type === 'INSTANCE') {
+    if (d.name.startsWith('Popover')) b.setProperties({ Size: 'M' });
+    b.layoutSizingHorizontal = 'FILL';
+  }
 }
 ```
 

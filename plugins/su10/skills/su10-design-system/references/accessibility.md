@@ -178,7 +178,7 @@
 | `Toggle` M, `RadioItem` M, `CheckBoxItem` M | 40 | `SKILL.md`, таблица размеров |
 | `Tab` M / S | 38 / 30 | `SKILL.md`, таблица размеров |
 | `Button` S, `Text field` S, `RadioButton` M, `CheckBox` M | 32 | `SKILL.md`, таблица размеров |
-| `Tag` M / S | 26 / 20 | `SKILL.md`, таблица размеров |
+| `Tag` M / S | 34 / 20 | `SKILL.md`, таблица размеров |
 
 Проверка: счётчик `smallTarget` в `audit.md`, §1.
 

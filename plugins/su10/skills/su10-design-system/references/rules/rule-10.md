@@ -6,4 +6,5 @@
    ```js
    rows.forEach((r, i) => setProps(r, { 'Show Divider': i < rows.length - 1 }));
    ```
+   Исключение: в списке уроков JUZ40 разделителей нет совсем (`juz40.md`, «Список уроков и фильтр»).
    Проверка перед сдачей: счётчик `lastDivider` в `audit.md`.
