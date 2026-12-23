@@ -1,11 +1,11 @@
 ---
 name: su10-design-system
-description: "v4.51.1 · 23.12.2026 — Макеты, экраны и таблицы в Figma на дизайн-системе SU10 (бывшая JUZ40): от спеки до передачи в разработку. Use when building any screen, flow, form, modal, drawer, table or mobile layout in the SU10 Design System file or a product file that consumes it; when turning a spec, Confluence page or Jira task into a mockup; when checking a mockup for missing states (empty, error, loading, disabled); when checking a mockup against code; when preparing developer handoff boards (every handoff starts with a critic review, uses approved screens only and adds a review section); when choosing a component, token or icon; when reviewing a mockup for consistency; when adding a component to the system. Also for the Mascot, the team guide and workflow: drafts, moving approved features, Ready for development. Триггеры: макет по спеке, проверь состояния, пустое состояние, бос күй, қате, жүктелу, сверь с кодом, можно ли сверстать, хэндофф, передать разработчикам, с чего начать, что дальше."
+description: "v4.52.0 · 23.12.2026 — Макеты, экраны и таблицы в Figma на дизайн-системе SU10 (бывшая JUZ40): от спеки до передачи в разработку. Use when building any screen, flow, form, modal, drawer, table or mobile layout in the SU10 Design System file or a product file that consumes it; when turning a spec, Confluence page or Jira task into a mockup; when checking a mockup for missing states (empty, error, loading, disabled); when checking a mockup against code; when preparing developer handoff boards (every handoff starts with a critic review, uses approved screens only and adds a review section); when choosing a component, token or icon; when reviewing a mockup for consistency; when adding a component to the system. Also for the Mascot, the team guide and workflow: drafts, moving approved features, Ready for development. Триггеры: макет по спеке, проверь состояния, пустое состояние, бос күй, қате, жүктелу, сверь с кодом, можно ли сверстать, хэндофф, передать разработчикам, с чего начать, что дальше."
 ---
 
 # Дизайн-система SU10 — как собирать макеты
 
-> **Версия 4.51.1 · 23.12.2026 · обновил Nurla.** Что менялось — в разделе «Версии» в конце.
+> **Версия 4.52.0 · 23.12.2026 · обновил Nurla.** Что менялось — в разделе «Версии» в конце.
 
 Файл-источник: **SU10 Design System** (до переименования — `JUZ40 Design System`), fileKey `TLPll8pMMVWpHbJdWm6QVe`.
 Иконки: **SU10 Icon Pack** (до переименования — `Test Icon Pack`), fileKey `SY8WplV9pQCSFLWfD1pTcQ`.
@@ -18,14 +18,14 @@ description: "v4.51.1 · 23.12.2026 — Макеты, экраны и табли
 | Шаг | Что сделать | Справочник |
 |---|---|---|
 | 1. Спека | Разобрать требования, собрать вопросы, составить карту экранов | `spec-to-layout.md` |
-| 1а. Бенчмарк | Найти 10–15 экранов в Mobbin и интернете, собрать секцию с выводами. Обязательно до первого варианта | `benchmark.md` |
+| 1а. Бенчмарк | Найти экраны в Mobbin и интернете, собрать секцию с выводами. В каждой задаче, до первой записи в Figma | `benchmark.md` |
 | 2. Сборка | Выбрать компоненты, взять ключи, собрать экран | раздел «Что читать под задачу» |
 | 3. Проверка макета | Последним шагом прогнать аудит и посмотреть снимок в обеих темах | `checklist.md`, `audit-script.md` |
 | 4. Проверка состояний | Заполнить матрицу, прогнать скрипт, записать пропуски | `states-audit.md` |
 | 5. Сверка с кодом | Определить, что фронт соберёт как есть, а что нужно обсудить | `code-parity.md` |
 | 6. Хэндофф | Запустить критиков, собрать доску из апрувнутых экранов и секцию ревью | `handoff.md` |
 
-**Бенчмарк обязателен** (решение владельца 22.12): задача на новый экран или сценарий начинается с бенчмарка, варианты строят из его выводов. Не нужен для точечной правки, состояний выбранного варианта и вопроса про токен.
+**Бенчмарк в каждой задаче** (решения владельца 22.12 и 23.12, дословно: «делай бенчи когда делаешь что то»). Любая задача по макету начинается с бенчмарка: новый экран, варианты, правка, состояния, хэндофф. Для нового экрана 10–15 экранов, для правки, состояний и хэндоффа 5–7 экранов по тому, что меняется. Без бенчмарка не обходится ни одна задача, кроме вопроса про токен или иконку. Как собрать: `benchmark.md`.
 
 Начинай с шага, о котором просят. Если экраны идут на доску для разработки, открой `handoff-board.md` до сборки: сетку и имена закладывают сразу.
 
@@ -72,7 +72,7 @@ description: "v4.51.1 · 23.12.2026 — Макеты, экраны и табли
 | Задача | Что открыть |
 |---|---|
 | Вопрос про токен или цвет | `color.md`, нужная таблица |
-| Бенчмарк перед вариантами | `benchmark.md` |
+| Бенчмарк в каждой задаче | `benchmark.md` |
 | Экран или форма | рецепт из `recipes/INDEX.md`, компоненты из `components/INDEX.md`, строки `keys.md`, `keys-tokens.md`, `prologue.md` |
 | График или дашборд | `recipes/dashboard.md`, `local-component.md` |
 | Отступы, сетка, стили текста | `foundations.md` |
@@ -188,7 +188,7 @@ description: "v4.51.1 · 23.12.2026 — Макеты, экраны и табли
 ## Версии
 
 Формат **главная.минорная.патч**; номер и дата стоят в описании скилла и в шапке этого файла.
-Текущая версия — **v4.51.1 · 23.12.2026 · обновил Nurla**.
+Текущая версия — **v4.52.0 · 23.12.2026 · обновил Nurla**.
 
 **Полная история изменений — в `references/changelog.md`.** В основной файл она не
 возвращается: нужна редко, а в контекст тянулась каждый запуск. Там же — правило, как
