@@ -8,6 +8,7 @@
 | `Cannot move node. New parent is an instance` | Что нельзя делать с инстансами |
 | `Removing this node is not allowed` | Что нельзя делать с инстансами |
 | Цвет иконки застрял после смены варианта | Что нельзя делать с инстансами |
+| Маскот обрезан, съехал или сжат, конфетти не на месте | Маскот: только rescale |
 | `Property value is incompatible with component property type` | Свойства компонентов — ловушки |
 | `setProperties` молчит, текст в инстансе не меняется | Свойства компонентов — ловушки |
 | Узлы теряются при перестановке внутри слота | Не перетасовывай узлы внутри слота инстанса |
@@ -173,6 +174,33 @@ for (const slot of root.findAllWithCriteria({ types: ['SLOT'] })) if (slot.name 
   const keys = Object.keys(probe.componentProperties);
   probe.remove();
   ```
+
+### Маскот: только rescale
+
+`Mascot` нарисован в кадре 240 без ограничений Scale. `resize(w, h)` меняет только рамку инстанса, слои внутри остаются прежнего размера: звезда обрезается, конфетти и капля уезжают. Так ломались маскоты квиза 22–23.12.
+
+```js
+const m = variant.createInstance(); parent.appendChild(m);
+m.rescale(size / m.width);   // правильно
+// m.resize(size, size);     // ломает маскота
+```
+
+Проверка и починка после записи: ищи инстансы набора `Mascot` вне других инстансов. Если `character` не масштабирован вместе с рамкой, замени инстанс свежим с тем же размером и местом.
+
+```js
+for (const n of page.findAllWithCriteria({ types: ['INSTANCE'] })) {
+  const mc = await n.getMainComponentAsync();
+  if (mc?.parent?.name !== 'Mascot') continue;
+  let p = n.parent, nested = false;
+  while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') { nested = true; break; } p = p.parent; }
+  if (nested) continue; // маскот в Alert ставят свойством Show Mascot, его не трогают
+  const par = n.parent, i = par.children.indexOf(n), w = n.width, x = n.x, y = n.y, abs = n.layoutPositioning;
+  const f = mc.createInstance(); par.insertChild(i, f); f.rescale(w / f.width);
+  if (abs === 'ABSOLUTE') f.layoutPositioning = 'ABSOLUTE';
+  if (abs === 'ABSOLUTE' || !par.layoutMode || par.layoutMode === 'NONE') { f.x = x; f.y = y; }
+  n.remove();
+}
+```
 
 ### Ключи — где брать
 

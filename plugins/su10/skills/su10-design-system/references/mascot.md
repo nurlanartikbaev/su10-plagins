@@ -48,7 +48,7 @@
 Цвета — токены `color/component/mascot/star-*` и `ai-*`, одинаковые в обеих темах, скрыты из
 публикации. Поэтому их нет в выгрузке токенов: фронт берёт цвета из SVG мастера (решение 11.11). Радиус контура звезды 22, у AI кончики лучей перестроены дугами радиуса 24
 (`cornerRadius` на его контур не действует). Блики и нижняя грань обрезаны маской
-`silhouette-mask` в группе `limbs`. Размер меняют только `rescale` (Scale, K).
+`silhouette-mask` в группе `limbs`. **Размер меняют только `rescale` (Scale, K), никогда `resize`:** `resize` не масштабирует слои внутри и ломает маскота. Починка: `plugin-api-traps.md`, «Маскот: только rescale».
 
 **Имена слоёв** (кебаб-кейс, без шаблонных `Group N`, без повторов среди соседей): `character` → `body`, `limbs` (`silhouette-mask`, `bottom`, `highlights`), `face`, `rim`, `mouth-open` или `mouth`, `cheeks`, `eyes` (`eye-left`, `eye-right`, внутри `-shape` и `-highlight`). Стороны — как видит зритель. Детали называют по смыслу: `sweat`, `magnifier-lens`, `thought-bubble`, `target-outer`, `confetti-1`.
 
